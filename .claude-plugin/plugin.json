@@ -1,0 +1,18 @@
+{
+  "name": "spicygate",
+  "version": "1.0.0",
+  "description": "Generate images and videos and chat with open models via SpicyGate. Needs SPICYGATE_API_KEY (create at https://spicygate.cc/console).",
+  "author": {
+    "name": "SpicyGate",
+    "email": "support@spicygate.cc"
+  },
+  "homepage": "https://spicygate.cc",
+  "repository": "https://github.com/spicygate/spicygate-agents",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "image-generation",
+    "video-generation",
+    "api"
+  ]
+}

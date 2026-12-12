@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cc.spicygate/spicygate",
+  "title": "SpicyGate",
+  "description": "Generate images and videos and chat with open models through one pay-as-you-go API key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://spicygate.cc",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://spicygate.cc/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your SpicyGate API key as a Bearer token. Create one at https://spicygate.cc/console",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "SpicyGate API key (starts with sg-)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

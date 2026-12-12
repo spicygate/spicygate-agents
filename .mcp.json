@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "spicygate": {
+      "type": "http",
+      "url": "https://spicygate.cc/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SPICYGATE_API_KEY}"
+      }
+    }
+  }
+}

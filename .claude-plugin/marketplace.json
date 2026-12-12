@@ -1,0 +1,16 @@
+{
+  "name": "spicygate",
+  "description": "SpicyGate for Claude Code: MCP server for image, video and chat generation plus a usage skill.",
+  "owner": {
+    "name": "SpicyGate",
+    "email": "support@spicygate.cc"
+  },
+  "plugins": [
+    {
+      "name": "spicygate",
+      "source": "./",
+      "description": "Generate images and videos and chat with open models via SpicyGate (MCP server + skill). Needs SPICYGATE_API_KEY.",
+      "homepage": "https://spicygate.cc"
+    }
+  ]
+}
