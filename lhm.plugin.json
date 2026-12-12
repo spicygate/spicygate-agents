@@ -1,0 +1,240 @@
+{
+  "author": "SpicyGate",
+  "cloudEndpoint": "https://spicygate.cc/mcp",
+  "description": "Generate images and videos and chat with open models through one pay-as-you-go API key.",
+  "homepage": "https://spicygate.cc",
+  "identifier": "spicygate",
+  "name": "SpicyGate",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "list_models",
+      "title": "List models",
+      "description": "List available SpicyGate models with ids, descriptions and prices. Optional filter by kind (chat, image, video).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "image",
+              "video"
+            ],
+            "description": "Only list this kind of model"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_balance",
+      "title": "Get balance",
+      "description": "Show the remaining credit balance of the API key's account (1000 credits = $1).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "chat",
+      "title": "Chat with a model",
+      "description": "Send a prompt (or a full OpenAI-style messages array) to a SpicyGate chat model and get the reply text. Billed per token.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Chat model id from list_models, e.g. deepseek-v4.1-flash"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "User message (use this or messages)"
+          },
+          "system": {
+            "type": "string",
+            "description": "Optional system prompt / persona"
+          },
+          "messages": {
+            "type": "array",
+            "description": "OpenAI-style messages [{role, content}] (text only). Overrides prompt/system.",
+            "items": {
+              "type": "object"
+            }
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "Max tokens in the reply",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "model"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "generate_image",
+      "title": "Generate an image",
+      "description": "Generate image(s) from a text prompt. Waits for the result (usually seconds) and returns the image URLs. Charged per image up front; refunded automatically if generation fails.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Image model id from list_models, e.g. z-image-turbo"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "What to draw"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "What to avoid"
+          },
+          "width": {
+            "type": "integer",
+            "description": "Width in pixels",
+            "minimum": 256,
+            "maximum": 4096
+          },
+          "height": {
+            "type": "integer",
+            "description": "Height in pixels",
+            "minimum": 256,
+            "maximum": 4096
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "e.g. 1:1, 16:9, 9:16 (model dependent)"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results"
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "description": "How long to wait for the result (default 60, max 90); on timeout call get_task",
+            "minimum": 0,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "generate_video",
+      "title": "Generate a video",
+      "description": "Start a text-to-video generation. Returns a task id right away (videos take 1-5 minutes); then call get_task with wait_seconds to get the video URL. Charged per second up front; refunded automatically if generation fails.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Video model id from list_models, e.g. wan3-t2v"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Describe the scene, motion and camera"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "What to avoid"
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "description": "Video length in seconds (default 5; max depends on model)",
+            "minimum": 2,
+            "maximum": 30
+          },
+          "resolution": {
+            "type": "string",
+            "description": "e.g. 480p, 720p, 1080p (see list_models for prices per resolution)"
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "e.g. 16:9, 9:16, 1:1"
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "description": "Generate audio if the model supports it"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results"
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_task",
+      "title": "Get task status",
+      "description": "Get the status and result URLs of an image/video task. Set wait_seconds to wait for it to finish (max 90). Status: queued, running, succeeded, failed (failed tasks are refunded).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "Task id returned by generate_image / generate_video (tk_...)"
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "description": "Wait up to this many seconds for completion (default 0, max 90)",
+            "minimum": 0,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "1.0.0",
+  "authorUrl": "https://github.com/spicygate",
+  "category": "tools",
+  "tags": [
+    "image-generation",
+    "video-generation",
+    "text-to-video",
+    "chat",
+    "openai-compatible"
+  ]
+}

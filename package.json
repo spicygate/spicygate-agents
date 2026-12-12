@@ -1,0 +1,10 @@
+{
+  "name": "spicygate-agents",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generate images and videos and chat with open models through one pay-as-you-go API key (remote MCP server at https://spicygate.cc/mcp).",
+  "homepage": "https://spicygate.cc",
+  "repository": "github:spicygate/spicygate-agents",
+  "license": "MIT",
+  "author": "SpicyGate"
+}
