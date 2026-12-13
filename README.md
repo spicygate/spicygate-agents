@@ -6,6 +6,8 @@ Use [SpicyGate](https://spicygate.cc) from Claude Code, Codex, Cursor, VS Code, 
 - **Auth:** `Authorization: Bearer <your SpicyGate API key>` — create a key at [spicygate.cc/console](https://spicygate.cc/console)
 - **Official MCP Registry:** `cc.spicygate/spicygate`
 - **Prices:** [spicygate.cc/pricing](https://spicygate.cc/pricing) (the `list_models` tool also returns live prices)
+- **Glama:** [SpicyGate on Glama](https://glama.ai/mcp/connectors/cc.spicygate/spicygate): browse the tools, check the quality score, and try the server online in the [MCP Inspector](https://glama.ai/mcp/inspector)
+- **LobeHub:** [lobehub.com/mcp/spicygate](https://lobehub.com/mcp/spicygate)
 
 Accounts are for adults (18+). Moderation is lenient, but anything involving minors is refused, and only text prompts are accepted (no image uploads).
 
