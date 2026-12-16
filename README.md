@@ -2,6 +2,8 @@
 
 Use [SpicyGate](https://spicygate.cc) from Claude Code, Codex, Cursor, VS Code, Gemini CLI, Cline, Windsurf and any other MCP client: generate images and videos and chat with open models through one pay-as-you-go API key.
 
+> **One-click setup:** [spicygate.cc/agents](https://spicygate.cc/agents) (for people: Cursor / VS Code install buttons, one-line commands for Claude Code, Codex and Gemini CLI) · [spicygate.cc/agents.md](https://spicygate.cc/agents.md) (for agents: read it and set SpicyGate up for your user).
+
 - **MCP endpoint:** `https://spicygate.cc/mcp` (Streamable HTTP, stateless; MCP `2026-07-28` and earlier handshake versions)
 - **Auth:** `Authorization: Bearer <your SpicyGate API key>` — create a key at [spicygate.cc/console](https://spicygate.cc/console)
 - **Official MCP Registry:** `cc.spicygate/spicygate`
@@ -9,7 +11,7 @@ Use [SpicyGate](https://spicygate.cc) from Claude Code, Codex, Cursor, VS Code, 
 - **Glama:** [SpicyGate on Glama](https://glama.ai/mcp/connectors/cc.spicygate/spicygate): browse the tools, check the quality score, and try the server online in the [MCP Inspector](https://glama.ai/mcp/inspector)
 - **LobeHub:** [lobehub.com/mcp/spicygate](https://lobehub.com/mcp/spicygate)
 
-Accounts are for adults (18+). Moderation is lenient, but anything involving minors is refused, and only text prompts are accepted (no image uploads).
+Low-refusal: legal creative prompts are not blocked, but content involving minors or real people without consent is always refused, and only text prompts are accepted (no image uploads).
 
 ## Tools
 
