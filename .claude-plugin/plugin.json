@@ -1,7 +1,7 @@
 {
   "name": "spicygate",
-  "version": "1.0.0",
-  "description": "Generate images and videos and chat with open models via SpicyGate. Needs SPICYGATE_API_KEY (create at https://spicygate.cc/console).",
+  "version": "1.1.0",
+  "description": "Generate 2K videos (MiniMax H3, Seedance 2.6, Wan 3.0), images (Seedream 5.5, Qwen Image 3), and low-refusal chat via SpicyGate. Needs SPICYGATE_API_KEY (create at https://spicygate.cc/console).",
   "author": {
     "name": "SpicyGate",
     "email": "support@spicygate.cc"
@@ -13,6 +13,12 @@
     "mcp",
     "image-generation",
     "video-generation",
-    "api"
+    "text-to-video",
+    "openai-compatible",
+    "minimax",
+    "seedance",
+    "wan",
+    "seedream",
+    "deepseek"
   ]
 }

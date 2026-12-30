@@ -1,48 +1,59 @@
 ---
 name: spicygate
-description: Use when the user wants to generate images or videos from text, or chat with open models, through SpicyGate (spicygate.cc). Covers picking a model, cost checks, waiting for videos and saving results.
+description: Use when the user wants to generate 2K/HD videos or images, or chat with low-refusal open models, through SpicyGate (spicygate.cc) via MCP or OpenAI-compatible REST. Covers model selection, per-second cost checks, strict video parameters, polling, and 402 top-up handling.
 ---
 
 # SpicyGate
 
-SpicyGate is a pay-as-you-go gateway for chat, image and video models. One API key works for the MCP server and the OpenAI-compatible REST API.
+SpicyGate is a pay-as-you-go gateway for video, image and chat models (`1,000 credits = $1`). One API key works across the stateless remote MCP server (`https://spicygate.cc/mcp`) and the OpenAI-compatible REST API (`https://spicygate.cc/v1`).
 
 ## Connect
 
-- Preferred: the MCP server at `https://spicygate.cc/mcp` with header `Authorization: Bearer $SPICYGATE_API_KEY`. Tools: `list_models`, `get_balance`, `chat`, `generate_image`, `generate_video`, `get_task`.
-- Without MCP: REST at `https://spicygate.cc/v1` with the same Bearer header (see "REST fallback").
-- No key yet: tell the user to create one at https://spicygate.cc/console (accounts are 18+) and export it as `SPICYGATE_API_KEY`. Never print the key.
+- **Preferred (MCP):** `https://spicygate.cc/mcp` with header `Authorization: Bearer $SPICYGATE_API_KEY`. Tools: `list_models` (no key needed), `get_balance`, `chat`, `generate_image`, `generate_video`, `get_task`.
+- **Without MCP (REST):** `https://spicygate.cc/v1` with the same Bearer header (`/v1/chat/completions`, `/v1/images/generations`, `/v1/tasks`, `/v1/models`, `/v1/balance`).
+- **No key yet:** ask the user to create one at https://spicygate.cc/console (18+ accounts) and export `SPICYGATE_API_KEY`. Never print the key.
 
 ## Workflow
 
-1. **Pick a model.** Call `list_models` (optionally `kind: "image"`, `"video"` or `"chat"`). Use only models without "coming soon". Prefer the model the user named; otherwise pick by the description and price.
-2. **Check cost before spending.** Images cost cents. Videos are priced per second and resolution (e.g. 5 s at 480p) — tell the user the expected cost and get a yes before starting a video longer than 5 s, at 1080p, or several videos at once. `get_balance` shows remaining credits (1,000 credits = $1).
-3. **Write the prompt.** Text only (image uploads are not accepted). Be concrete: subject, setting, style, lighting; for video add motion and camera movement.
-4. **Generate.**
-   - Image: `generate_image` waits (default 60 s) and returns URLs.
-   - Video: `generate_video` returns a `task_id` immediately. Then call `get_task` with `wait_seconds: 90`, repeating until `status` is `succeeded` or `failed` (usually 1–5 minutes). Tell the user it is in progress rather than going silent.
-5. **Deliver.** Give the user the result URLs. If they want files saved, download them (e.g. `curl -L -o out.mp4 <url>`); links are temporary, so save anything they want to keep.
+1. **Pick a model from live metadata.** Call `list_models` (`kind: "video"`, `"image"` or `"chat"`). Always check accepted resolutions, aspect ratios, and required fields in the returned text:
+   - Budget & 2K video: `minimax-h3-uncensored` (`$0.011/s` at 480p up to `$0.03/s` at 2K, 5–15 s; requires `duration_seconds`, `resolution`, and `aspect_ratio`).
+   - Audio-capable HD video: `seedance-2.6-flash-t2v` (`$0.20/s` 720p, `$0.40/s` 1080p), `seedance-2.6-t2v` (`$0.49/s` 720p, `$1.20/s` 1080p), `wan3-t2v` (`$0.08–$0.32/s`), or `happywan-t2v` (up to 45 s).
+   - Text-to-image: `seedream-5.5-spicy` (`$0.04` 1K / `$0.07` 2K), `qwen-image-3-uncensored` (`$0.08`), `cyberrealistic-pony-v9` / `realpony-xl` (`$0.007–$0.014`), `wai-illustrious-sdxl` (`$0.01`).
+   - Chat: `deepseek-v4.1-flash` (`$0.12 / $0.48` per 1M, 1M context) or `glm-5.4-uncensored` (`$1.12 / $3.52` per 1M, reasoning + tool calling).
+2. **Confirm cost before expensive runs.** Images cost `$0.007–$0.08`. Videos are billed per second by resolution — tell the user the expected cost and get confirmation before starting a clip over `$0.50` or multiple videos. Use `get_balance` to check remaining credits.
+3. **Write concrete prompts.** Specify subject, setting, framing, and lighting; for video add subject motion and camera movement. MCP `generate_image` / `generate_video` take text prompts (`REST /v1/tasks` also accepts image inputs on models whose `/v1/models` schema lists `image` / `images`).
+4. **Generate & poll.**
+   - Image: `generate_image` waits (default 60 s) and returns URLs, or call `POST /v1/images/generations` (allow up to 150 s).
+   - Video: `generate_video` returns a `task_id` immediately. Poll `get_task` with `wait_seconds: 90` until `status` is `succeeded` or `failed` (typically 1–5 minutes).
+5. **Deliver.** Return the result URLs and download locally (`curl -L -o out.mp4 <url>`) when the user wants files saved in their workspace.
 
-## Rules
+## Rules & Error Handling
 
-- Refuse anything sexual or suggestive involving minors or characters described as under 18; the gateway also refuses such prompts. Do not try to rephrase around a refusal.
-- Do not use real people's likeness for sexual content.
-- Failed tasks are refunded automatically; on `insufficient_credits` send the user to https://spicygate.cc/console to top up. On `model_unavailable` pick another model. On `rate_limited` wait a minute.
+- Strictly refuse anything involving minors (or characters depicted as under 18) and identifiable real people without written consent; do not attempt to rephrase around a safety refusal.
+- Failed upstream tasks are refunded automatically.
+- On HTTP `402` (`insufficient_credits` or `trial_api_limit`), read `topup_url`, `balance_credits`, `required_credits`, and `short_credits` from the error payload and share `topup_url` with the user.
 
 ## REST fallback
 
 ```bash
-# list models
-curl -s https://spicygate.cc/v1/models -H "Authorization: Bearer $SPICYGATE_API_KEY"
+# 1) OpenAI-compatible image generation (waits and returns URL)
+curl -s https://spicygate.cc/v1/images/generations \
+  -H "Authorization: Bearer $SPICYGATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"seedream-5.5-spicy","prompt":"cinematic neon alley in rain, 35mm film","n":1,"size":"1024x1024","response_format":"url"}'
 
-# image / video task
-curl -s https://spicygate.cc/v1/tasks -H "Authorization: Bearer $SPICYGATE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"<model id>","input":{"prompt":"...","duration_seconds":5,"resolution":"480p"}}'
-curl -s https://spicygate.cc/v1/tasks/<task id> -H "Authorization: Bearer $SPICYGATE_API_KEY"   # poll every few seconds
+# 2) Async 2K video task (MiniMax H3 requires duration_seconds, resolution, aspect_ratio)
+curl -s https://spicygate.cc/v1/tasks \
+  -H "Authorization: Bearer $SPICYGATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"minimax-h3-uncensored","input":{"prompt":"slow dolly shot through a sunlit atrium, dust motes drifting","duration_seconds":5,"resolution":"2k","aspect_ratio":"16:9"}}'
 
-# chat (OpenAI format)
-curl -s https://spicygate.cc/v1/chat/completions -H "Authorization: Bearer $SPICYGATE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"<chat model id>","messages":[{"role":"user","content":"Hi"}]}'
+# Poll task status
+curl -s https://spicygate.cc/v1/tasks/<task_id> -H "Authorization: Bearer $SPICYGATE_API_KEY"
+
+# 3) OpenAI-compatible chat
+curl -s https://spicygate.cc/v1/chat/completions \
+  -H "Authorization: Bearer $SPICYGATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-v4.1-flash","messages":[{"role":"user","content":"Hello"}]}'
 ```
-
-Task input fields: `prompt` (required), `negative_prompt`, `width`, `height`, `aspect_ratio`, `resolution`, `duration_seconds`, `seed`, `generate_audio`, `n`. Results are in `output.assets[].url`.

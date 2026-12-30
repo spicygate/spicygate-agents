@@ -1,30 +1,51 @@
 # SpicyGate for AI agents
 
-Use [SpicyGate](https://spicygate.cc) from Claude Code, Codex, Cursor, VS Code, Gemini CLI, Cline, Windsurf and any other MCP client: generate images and videos and chat with open models through one pay-as-you-go API key.
+Use [SpicyGate](https://spicygate.cc) from Claude Code, Codex, Cursor, VS Code, Gemini CLI, Cline, Windsurf and any other MCP or OpenAI-compatible client: generate 2K videos, high-definition images, and low-refusal chat with open models through one pay-as-you-go API key (no monthly subscription; prepaid credits via USDT/USDC or card).
 
 > **One-click setup:** [spicygate.cc/agents](https://spicygate.cc/agents) (for people: Cursor / VS Code install buttons, one-line commands for Claude Code, Codex and Gemini CLI) · [spicygate.cc/agents.md](https://spicygate.cc/agents.md) (for agents: read it and set SpicyGate up for your user).
 
-- **MCP endpoint:** `https://spicygate.cc/mcp` (Streamable HTTP, stateless; MCP `2026-07-28` and earlier handshake versions)
+- **MCP endpoint:** `https://spicygate.cc/mcp` (Streamable HTTP, stateless; supports MCP `2026-07-28` `server/discover` and earlier `initialize` handshake versions)
+- **OpenAI-compatible REST Base URL:** `https://spicygate.cc/v1` (`/v1/chat/completions`, `/v1/images/generations`, `/v1/tasks`, `/v1/models`, `/v1/balance`)
 - **Auth:** `Authorization: Bearer <your SpicyGate API key>` — create a key at [spicygate.cc/console](https://spicygate.cc/console)
-- **Official MCP Registry:** `cc.spicygate/spicygate`
-- **Prices:** [spicygate.cc/pricing](https://spicygate.cc/pricing) (the `list_models` tool also returns live prices)
-- **Glama:** [SpicyGate on Glama](https://glama.ai/mcp/connectors/cc.spicygate/spicygate): browse the tools, check the quality score, and try the server online in the [MCP Inspector](https://glama.ai/mcp/inspector)
+- **Official MCP Registry:** `cc.spicygate/spicygate` (`1.1.0`)
+- **Live machine-readable prices:** [spicygate.cc/api/pricing.json](https://spicygate.cc/api/pricing.json) · human table: [spicygate.cc/pricing](https://spicygate.cc/pricing)
+- **Glama:** [SpicyGate on Glama](https://glama.ai/mcp/connectors/cc.spicygate/spicygate) (online [MCP Inspector](https://glama.ai/mcp/inspector))
 - **LobeHub:** [lobehub.com/mcp/spicygate](https://lobehub.com/mcp/spicygate)
+- **Cost & API Benchmark Guide:** [`docs/multimodal-api-cost-breakdown.md`](docs/multimodal-api-cost-breakdown.md)
 
-Low-refusal: legal creative prompts are not blocked, but content involving minors or real people without consent is always refused, and only text prompts are accepted (no image uploads).
+Accounts are for adults (18+). Models are tuned for low refusal on creative work (though individual prompts may still be declined); content involving minors or identifiable real people without written consent is strictly prohibited, and face swaps are not offered.
 
-## Tools
+## Featured Models & Pay-As-You-Go Pricing
+
+Call `list_models` (no API key required) or fetch `GET https://spicygate.cc/api/pricing.json` for the live catalog. Representative rates (checked 2026-12-30; 1,000 credits = $1):
+
+| Modality | Model ID | Highlights | Price (USD) |
+|---|---|---|---|
+| **Video** | `minimax-h3-uncensored` | 480p / 768p / 1080p / **2K**, 5–15 s, 6 aspect ratios, text- or first-frame-to-video | `$0.011/s` (480p) · `$0.015/s` (768p) · `$0.025/s` (1080p) · **`$0.03/s` (2K)** |
+| **Video** | `seedance-2.6-flash-t2v` | Fast 720p / 1080p, 4–30 s, optional audio, text- or image-to-video | `$0.20/s` (720p) · `$0.40/s` (1080p) |
+| **Video** | `seedance-2.6-t2v` | Flagship Seedance 2.6, 720p / 1080p, 4–30 s, optional audio | `$0.49/s` (720p) · `$1.20/s` (1080p) |
+| **Video** | `wan3-t2v` | Wan 3.0 Spicy, 2–30 s, optional audio, first/last frame support | `$0.08/s` (480p) · `$0.16/s` (720p) · `$0.32/s` (1080p) |
+| **Video** | `happywan-t2v` | Long continuous shots up to **45 s**, optional audio | `$0.115/s` (480p) · `$0.23/s` (720p) · `$0.46/s` (1080p) |
+| **Image** | `seedream-5.5-spicy` | 1K / 2K high-definition text-to-image, 8 aspect ratios | `$0.04` (1K) · `$0.07` (2K) per image |
+| **Image** | `qwen-image-3-uncensored` | Photoreal or anime, long prompt adherence, 1K / 2K | `$0.08` per image |
+| **Image** | `cyberrealistic-pony-v9` / `realpony-xl` | Realistic SDXL portraits & photos, 7 aspect ratios | `$0.007` (0.5K) · `$0.011` (1K) · `$0.014` (2K) |
+| **Image** | `wai-illustrious-sdxl` | Anime illustration SDXL | `$0.01` per image |
+| **Chat** | `deepseek-v4.1-flash` | Low-refusal chat & roleplay, 1M context, 262K max output | `$0.12` in / `$0.48` out per 1M tokens |
+| **Chat** | `glm-5.4-uncensored` | Reasoning + tool calling, 1M context | `$1.12` in / `$3.52` out per 1M tokens |
+| **Chat** | `glm-5.3-uncensored` | Long-form creative writing & roleplay, 1M context | `$1.10` in / `$2.80` out per 1M tokens |
+
+Generation is charged up front and **refunded automatically** if an upstream task fails.
+
+## MCP Tools
 
 | Tool | What it does | Needs a key |
 |---|---|---|
-| `list_models` | Models with ids, descriptions and prices (filter by `chat` / `image` / `video`) | no |
+| `list_models` | Models with ids, capabilities, accepted parameters, and live prices (filter by `chat` / `image` / `video`) | no |
 | `get_balance` | Remaining credits (1,000 credits = $1) | yes |
 | `chat` | Send a prompt or an OpenAI-style `messages` array to a chat model | yes |
-| `generate_image` | Text-to-image; waits for the result and returns image URLs | yes |
-| `generate_video` | Text-to-video; returns a task id right away (videos take 1–5 minutes) | yes |
-| `get_task` | Status and result URLs of an image/video task; can wait up to 90 s | yes |
-
-Generation is charged up front and refunded automatically if it fails.
+| `generate_image` | Text-to-image; waits for completion (default 60 s) and returns long-term image URLs | yes |
+| `generate_video` | Text-to-video; returns a `task_id` right away (videos take 1–5 minutes) | yes |
+| `get_task` | Status and result URLs of an image/video task; can long-poll up to 90 s | yes |
 
 ## Setup
 
@@ -125,21 +146,23 @@ gemini mcp add --transport http --header "Authorization: Bearer $SPICYGATE_API_K
 
 ## Agent skill
 
-[`skills/spicygate/SKILL.md`](skills/spicygate/SKILL.md) teaches an agent how to use SpicyGate well (pick a model, confirm cost, wait for videos, save results). It works with or without MCP.
+[`skills/spicygate/SKILL.md`](skills/spicygate/SKILL.md) teaches an agent how to pick models, check per-second video costs before spending, handle strict-parameter models (`minimax-h3-uncensored`), poll video tasks, and surface machine-readable `402` top-up hints.
 
 - Claude Code: install the plugin above.
-- Codex and other tools that read `~/.agents/skills`: copy `skills/spicygate` there, or run `npx skills add spicygate/spicygate-agents`.
+- Codex and tools reading `~/.agents/skills`: copy `skills/spicygate` there, or run `npx skills add spicygate/spicygate-agents`.
 
-## Without MCP
+## Without MCP (OpenAI-Compatible REST API)
 
-The same key works with the OpenAI-compatible REST API at `https://spicygate.cc/v1`:
+The same Bearer key works directly against `https://spicygate.cc/v1`:
 
-- `POST /v1/chat/completions` — chat (streaming supported)
-- `POST /v1/tasks` then `GET /v1/tasks/{id}` — images and videos
+- `POST /v1/chat/completions` — OpenAI format chat & streaming (`deepseek-v4.1-flash`, `glm-5.4-uncensored`, `glm-5.3-uncensored`, `roleplay-chat`, `uncensored-chat`)
+- `POST /v1/images/generations` — standard OpenAI image generation (`model`, `prompt`, `n: 1`, `size`, `quality`, `response_format: "url" | "b64_json"`)
+- `POST /v1/tasks` then `GET /v1/tasks/{id}` — async video & image generation (including 2K video, first/last frame image-to-video, and image editing where supported in `/v1/models`)
 - `GET /v1/models`, `GET /v1/balance`
+- **Agent-friendly `402` responses:** when credits run short, `402` JSON includes `topup_url`, `balance_credits`, `required_credits`, and `short_credits` so agents can report the exact shortfall and top-up link.
 
-Full docs: [spicygate.cc/docs](https://spicygate.cc/docs) · machine-readable summary: [spicygate.cc/llms.txt](https://spicygate.cc/llms.txt)
+Full docs: [spicygate.cc/docs](https://spicygate.cc/docs) · agent integration guide: [spicygate.cc/agents](https://spicygate.cc/agents) · OpenAPI 3.1: [spicygate.cc/openapi.json](https://spicygate.cc/openapi.json) · summary: [spicygate.cc/llms.txt](https://spicygate.cc/llms.txt)
 
 ## Support
 
-support@spicygate.cc · Telegram [@spicygate_chat](https://t.me/spicygate_chat)
+[spicygate.cc/contact](https://spicygate.cc/contact) · support@spicygate.cc · Telegram [@spicygate_chat](https://t.me/spicygate_chat)

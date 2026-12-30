@@ -1,7 +1,7 @@
 {
   "author": "SpicyGate",
   "cloudEndpoint": "https://spicygate.cc/mcp",
-  "description": "Generate images and videos and chat with open models through one pay-as-you-go API key.",
+  "description": "Pay-as-you-go MCP for MiniMax H3 2K, Seedance 2.6 & Wan 3.0 video, Seedream 5.5 images, and low-refusal LLMs.",
   "homepage": "https://spicygate.cc",
   "identifier": "spicygate",
   "name": "SpicyGate",
@@ -53,7 +53,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Chat model id from list_models, e.g. deepseek-v4.1-flash"
+            "description": "Chat model id from list_models, e.g. deepseek-v4.1-flash or glm-5.4-uncensored"
           },
           "prompt": {
             "type": "string",
@@ -100,7 +100,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Image model id from list_models, e.g. z-image-turbo"
+            "description": "Image model id from list_models, e.g. seedream-5.5-spicy or qwen-image-3-uncensored"
           },
           "prompt": {
             "type": "string",
@@ -156,7 +156,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Video model id from list_models, e.g. wan3-t2v"
+            "description": "Video model id from list_models, e.g. minimax-h3-uncensored, seedance-2.6-flash-t2v, or wan3-t2v"
           },
           "prompt": {
             "type": "string",
@@ -174,7 +174,7 @@
           },
           "resolution": {
             "type": "string",
-            "description": "e.g. 480p, 720p, 1080p (see list_models for prices per resolution)"
+            "description": "e.g. 480p, 720p, 768p, 1080p, 2k (see list_models for prices per resolution)"
           },
           "aspect_ratio": {
             "type": "string",
@@ -227,7 +227,7 @@
       }
     }
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authorUrl": "https://github.com/spicygate",
   "category": "tools",
   "tags": [

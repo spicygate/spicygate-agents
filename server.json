@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.spicygate/spicygate",
   "title": "SpicyGate",
-  "description": "Generate images and videos and chat with open models through one pay-as-you-go API key.",
-  "version": "1.0.0",
+  "description": "Pay-as-you-go MCP for MiniMax H3 2K, Seedance 2.6 & Wan 3.0 video, Seedream 5.5 images, and LLMs.",
+  "version": "1.1.0",
   "websiteUrl": "https://spicygate.cc",
   "remotes": [
     {
