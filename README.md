@@ -187,6 +187,14 @@ img = client.images.generate(
 - **SillyTavern / JanitorAI / RisuAI / Open WebUI**: Select **Chat Completion → Custom (OpenAI-compatible)**, set Base URL to `https://spicygate.cc/v1` (or `https://spicygate.cc/v1/chat/completions` where full path is required), paste your `sg-...` key, and pick `deepseek-v4.1-flash`, `glm-5.3-uncensored`, or `roleplay-chat`.
 - **Billing & Trial Summary**: Pay-as-you-go (`1,000 credits = $1`, credits never expire, no monthly subscription). Top up from `$10` via USDT (TRC20, no KYC, +2% bonus) or card (+5% processing fee). Verified new accounts get 1 free image + `$0.30` web/Telegram chat trial credit (up to `$0.05` usable via API/MCP before first top-up). Failed media tasks refund automatically.
 
+## Multilingual Docs & Regional Access (EN · JA · KO · ES · RU)
+
+- **English**: [spicygate.cc](https://spicygate.cc) · [API Docs](https://spicygate.cc/docs) · [Pricing](https://spicygate.cc/pricing) — Uncensored OpenAI-compatible `/v1` & remote `/mcp` gateway (Chat, Text-to-Image, Text-to-Video; `$10` min top-up, non-expiring credits).
+- **日本語 (JA)**: [spicygate.cc/ja](https://spicygate.cc/ja) — 低拒否・無検閲の OpenAI 互換マルチモーダル API & MCP サーバー（SillyTavern / Claude Code / Cursor 対応・月額不要の従量課金・`$10` からチャージ可能）。
+- **한국어 (KO)**: [spicygate.cc/ko](https://spicygate.cc/ko) — 검열 없는 롤플레잉 및 멀티모달 OpenAI 호환 API 게이트웨이 (채팅·이미지·비디오 단일 키 지원, 만료 없는 크레딧, `$10`부터 충전).
+- **Español (ES)**: [spicygate.cc/es](https://spicygate.cc/es) — Pasarela API multimodal sin censura compatible con OpenAI y servidor MCP remoto (chat, imagen y video con una sola clave, pago por uso desde `$10`).
+- **Русский (RU — Developer Docs in EN)**: [spicygate.cc/docs](https://spicygate.cc/docs) · Telegram [@spicygate_bot](https://t.me/spicygate_bot) — OpenAI-совместимый мультимодальный API (`/v1` и `/mcp`) без цензуры: чат (`deepseek-v4.1-flash`, `glm-5.4-uncensored`), генерация изображений и видео по одному ключу. Пополнение в **USDT (TRC20)** от `$10` (+2% бонус, кредиты не сгорают).
+
 ## Support
 
 [spicygate.cc/contact](https://spicygate.cc/contact) · support@spicygate.cc · Telegram [@spicygate_chat](https://t.me/spicygate_chat)
