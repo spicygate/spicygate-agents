@@ -163,6 +163,30 @@ The same Bearer key works directly against `https://spicygate.cc/v1`:
 
 Full docs: [spicygate.cc/docs](https://spicygate.cc/docs) · agent integration guide: [spicygate.cc/agents](https://spicygate.cc/agents) · OpenAPI 3.1: [spicygate.cc/openapi.json](https://spicygate.cc/openapi.json) · summary: [spicygate.cc/llms.txt](https://spicygate.cc/llms.txt)
 
+### Quickstart: OpenAI SDK & Roleplay Frontends (SillyTavern / JanitorAI / RisuAI)
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="https://spicygate.cc/v1", api_key="sg-...")
+
+# 1. Low-refusal chat / roleplay (streaming supported)
+chat = client.chat.completions.create(
+    model="deepseek-v4.1-flash",  # or "glm-5.3-uncensored", "glm-5.4-uncensored"
+    messages=[{"role": "user", "content": "Write the opening scene of a dark cyberpunk thriller."}],
+)
+
+# 2. Text-to-image (standard OpenAI Images format)
+img = client.images.generate(
+    model="seedream-5.5-spicy",  # or "qwen-image-3-uncensored", "wai-illustrious-sdxl"
+    prompt="Neon rain alley at midnight, cinematic lighting",
+    size="1024x1024",
+)
+```
+
+- **SillyTavern / JanitorAI / RisuAI / Open WebUI**: Select **Chat Completion → Custom (OpenAI-compatible)**, set Base URL to `https://spicygate.cc/v1` (or `https://spicygate.cc/v1/chat/completions` where full path is required), paste your `sg-...` key, and pick `deepseek-v4.1-flash`, `glm-5.3-uncensored`, or `roleplay-chat`.
+- **Billing & Trial Summary**: Pay-as-you-go (`1,000 credits = $1`, credits never expire, no monthly subscription). Top up from `$10` via USDT (TRC20, no KYC, +2% bonus) or card (+5% processing fee). Verified new accounts get 1 free image + `$0.30` web/Telegram chat trial credit (up to `$0.05` usable via API/MCP before first top-up). Failed media tasks refund automatically.
+
 ## Support
 
 [spicygate.cc/contact](https://spicygate.cc/contact) · support@spicygate.cc · Telegram [@spicygate_chat](https://t.me/spicygate_chat)
