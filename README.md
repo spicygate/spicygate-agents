@@ -190,6 +190,7 @@ img = client.images.generate(
   - **`$2.99` Minimum Top-Up ([spicygate.cc/console](https://spicygate.cc/console))**: Top up from **`$2.99`** (**USDC / Web3** on Base or Solana; USDT TRC20 +2% bonus or card from `$10`). Topping up `$2.99` unlocks full paid image and video generation (~299 `wai-illustrious-sdxl` anime images at `$0.01`/image, or 19 `minimax-h3-uncensored` 5s 2K video clips).
 
 - **Live Roleplay Benchmark (Latency, Persona Fidelity & 100-Turn Cost)**: [`benchmarks/janitor-sillytavern-roleplay-api-benchmark.md`](benchmarks/janitor-sillytavern-roleplay-api-benchmark.md) · [48s Recorded SSE Video](https://youtu.be/PEFiOm0eSgA)
+- **Live Video & Character Art Benchmark (`MiniMax H3` 2K `$0.15` vs 480p `$0.40` & `$0.01–$0.08` Image Matrix)**: [`benchmarks/multimodal-video-and-character-art-api-benchmark.md`](benchmarks/multimodal-video-and-character-art-api-benchmark.md) · [Voiced Video Benchmark](https://youtu.be/73QxoaQL6Is)
 
 ### Keyless Base USDC Payments via x402 (`HTTP 402`)
 
