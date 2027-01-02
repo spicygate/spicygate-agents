@@ -239,6 +239,17 @@ Full specification & cURL / Python / TypeScript examples: [spicygate.cc/x402](ht
 - **Español (ES)**: [spicygate.cc/es](https://spicygate.cc/es) — Pasarela API multimodal sin censura compatible con OpenAI y servidor MCP remoto (chat, imagen y video con una sola clave, pago por uso desde `$10`).
 - **Русский (RU — Developer Docs in EN)**: [spicygate.cc/docs](https://spicygate.cc/docs) · Telegram [@spicygate_bot](https://t.me/spicygate_bot) — OpenAI-совместимый мультимодальный API (`/v1` и `/mcp`) без цензуры: чат (`deepseek-v4.1-flash`, `glm-5.4-uncensored`), генерация изображений и видео по одному ключу. Пополнение в **USDT (TRC20)** от `$10` (+2% бонус, кредиты не сгорают).
 
+## Official ComfyUI Nodes, SDKs & Machine-Readable Feeds
+
+- **ComfyUI Cloud Custom Nodes (`comfyui-spicygate`)**: [Comfy Registry (`@spicygate/comfyui-spicygate`)](https://registry.comfy.org/nodes/comfyui-spicygate) · [GitHub (`spicygate/ComfyUI-SpicyGate`)](https://github.com/spicygate/ComfyUI-SpicyGate) — 4 text-only cloud generation nodes (`SpicyGateTextToImage` returning native ComfyUI `IMAGE` tensors, `SpicyGateTextToVideo` saving MP4s to local output, `SpicyGatePromptEnhancer`, and `SpicyGateBalance`). Install via `comfy node install comfyui-spicygate`.
+- **Zero-Dependency Python & TypeScript/JS SDK + CLI**: [GitHub (`spicygate/spicygate-sdk`)](https://github.com/spicygate/spicygate-sdk) — Typed clients (`SpicyGate`, `AsyncSpicyGate`, dual ESM/CJS `SpicyGate` client) and `spicygate` CLI built purely on Python `urllib` and Web `fetch`.
+- **Single-File LLM & Agent Reference (`/llms-full.txt` & `.md` routes)**:
+  - Complete plain-text reference: [`https://spicygate.cc/llms-full.txt`](https://spicygate.cc/llms-full.txt)
+  - Live installable Agent Skill: [`https://spicygate.cc/skill.md`](https://spicygate.cc/skill.md) (`/.well-known/skills/default/SKILL.md`)
+  - Pure Markdown docs, pricing & model specs: [`/docs.md`](https://spicygate.cc/docs.md) · [`/pricing.md`](https://spicygate.cc/pricing.md) · [`/models.md`](https://spicygate.cc/models.md) · `/models/<id>.md`
+  - Migration & comparison guides: [fal.ai alternative](https://spicygate.cc/alternatives/fal-ai) ([`.md`](https://spicygate.cc/alternatives/fal-ai.md)) · [Novita AI alternative](https://spicygate.cc/alternatives/novita-ai) ([`.md`](https://spicygate.cc/alternatives/novita-ai.md)) · [Civitai alternative](https://spicygate.cc/alternatives/civitai) ([`.md`](https://spicygate.cc/alternatives/civitai.md)) · [OpenRouter alternatives](https://spicygate.cc/alternatives/openrouter)
+- **20% Recurring Developer & Creator Referral Program**: [spicygate.cc/referral](https://spicygate.cc/referral) ([`.md`](https://spicygate.cc/referral.md)) — Earn 20% recurring commission on referred top-ups (from `$2.99` USDC / Web3, no 180-day cutoff), usable immediately as API credits or withdrawable in USDC / USDT from `$50`.
+
 ## Support
 
 [spicygate.cc/contact](https://spicygate.cc/contact) · support@spicygate.cc · Telegram [@spicygate_chat](https://t.me/spicygate_chat)
