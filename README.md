@@ -186,6 +186,7 @@ img = client.images.generate(
 
 - **SillyTavern / JanitorAI / RisuAI / Open WebUI**: Select **Chat Completion → Custom (OpenAI-compatible)**, set Base URL to `https://spicygate.cc/v1` (or `https://spicygate.cc/v1/chat/completions` where full path is required), paste your `sg-...` key, and pick `deepseek-v4.1-flash`, `glm-5.3-uncensored`, or `roleplay-chat`.
 - **Billing & Trial Summary**: Pay-as-you-go (`1,000 credits = $1`, credits never expire, no monthly subscription). Top up from `$10` via USDT (TRC20, no KYC, +2% bonus) or card (+5% processing fee). Verified new accounts get 1 free image + `$0.30` web/Telegram chat trial credit (up to `$0.05` usable via API/MCP before first top-up). Failed media tasks refund automatically.
+  - **US & `$2.99` Top-Up Options ([spicygate.cc/console](https://spicygate.cc/console))**: In addition to `$10` USDT (TRC20) and card top-ups, you can top up from **`$2.99`** via **USDC** (Base or Solana), **Cash App** (US only, not available in New York; Solana), or **PayPal** (US only; buy PYUSD in PayPal first, then send it to your deposit address on Solana). A `$2.99` top-up also meets the `$1+` threshold to unlock full paid image and video generation (~299 `wai-illustrious-sdxl` anime images at `$0.01`/image).
 
 - **Live Roleplay Benchmark (Latency, Persona Fidelity & 100-Turn Cost)**: [`benchmarks/janitor-sillytavern-roleplay-api-benchmark.md`](benchmarks/janitor-sillytavern-roleplay-api-benchmark.md) · [48s Recorded SSE Video](https://youtu.be/PEFiOm0eSgA)
 
