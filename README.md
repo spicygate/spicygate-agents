@@ -7,6 +7,7 @@ Use [SpicyGate](https://spicygate.cc) from Claude Code, Codex, Cursor, VS Code, 
 - **MCP endpoint:** `https://spicygate.cc/mcp` (Streamable HTTP, stateless; supports MCP `2026-07-28` `server/discover` and earlier `initialize` handshake versions)
 - **OpenAI-compatible REST Base URL:** `https://spicygate.cc/v1` (`/v1/chat/completions`, `/v1/images/generations`, `/v1/tasks`, `/v1/models`, `/v1/balance`)
 - **Auth:** `Authorization: Bearer <your SpicyGate API key>` — create a key at [spicygate.cc/console](https://spicygate.cc/console)
+- **x402 Base USDC (`eip155:8453`, keyless HTTP 402):** `POST https://spicygate.cc/x402/images/generations` (keyless pay-per-image at `$0.07`–`$0.08`, gasless EIP-3009 USDC settlement) · `POST https://spicygate.cc/x402/topup` (mint or top up a reusable `sg-...` API key from `$2.99` USDC) — guide: [spicygate.cc/x402](https://spicygate.cc/x402)
 - **Official MCP Registry:** `cc.spicygate/spicygate` (`1.1.0`)
 - **Live machine-readable prices:** [spicygate.cc/api/pricing.json](https://spicygate.cc/api/pricing.json) · human table: [spicygate.cc/pricing](https://spicygate.cc/pricing)
 - **Glama:** [SpicyGate on Glama](https://glama.ai/mcp/connectors/cc.spicygate/spicygate) (online [MCP Inspector](https://glama.ai/mcp/inspector))
@@ -189,6 +190,45 @@ img = client.images.generate(
   - **`$2.99` Minimum Top-Up ([spicygate.cc/console](https://spicygate.cc/console))**: Top up from **`$2.99`** (**USDC / Web3** on Base or Solana; USDT TRC20 +2% bonus or card from `$10`). Topping up `$2.99` unlocks full paid image and video generation (~299 `wai-illustrious-sdxl` anime images at `$0.01`/image, or 19 `minimax-h3-uncensored` 5s 2K video clips).
 
 - **Live Roleplay Benchmark (Latency, Persona Fidelity & 100-Turn Cost)**: [`benchmarks/janitor-sillytavern-roleplay-api-benchmark.md`](benchmarks/janitor-sillytavern-roleplay-api-benchmark.md) · [48s Recorded SSE Video](https://youtu.be/PEFiOm0eSgA)
+
+### Keyless Base USDC Payments via x402 (`HTTP 402`)
+
+Autonomous agents with Base Mainnet USDC (`eip155:8453`, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) can pay per image or mint a reusable `sg-...` API key in a single HTTP round-trip—no browser signup, no email, and zero ETH gas required from the agent wallet (SpicyGate relays EIP-3009 `transferWithAuthorization` on-chain; compatible with both x402 v2 `PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` and v1 `X-PAYMENT`):
+
+- **`POST https://spicygate.cc/x402/images/generations`** (`GET` returns the live `402` quote): OpenAI Images format for eligible tiers (`seedream-5.5-spicy` at `$0.07`, `qwen-image-3-uncensored` at `$0.08`). Parameters and safety rules are validated *before* on-chain settlement (`4xx` never settles); if an upstream generation fails after settlement, credits are preserved in a returned `voucher_api_key` (`sg-...`) usable on `/v1/*` and `/mcp`.
+- **`POST https://spicygate.cc/x402/topup`** (`$2.99`–`$500`, default `$2.99`): Mints a fresh `sg-...` API key with `1,000 credits = $1` (or credits an existing account when `Authorization: Bearer sg-...` is included), unlocking all chat, image, 2K video, and `/mcp` tools.
+
+```typescript
+import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+
+const signer = privateKeyToAccount(process.env.AGENT_EVM_PRIVATE_KEY as `0x${string}`);
+const client = new x402Client().register("eip155:8453", new ExactEvmScheme(signer));
+const fetchWithPay = wrapFetchWithPayment(fetch, client);
+
+// 1) Keyless pay-per-image ($0.07 Base USDC, 0 ETH gas needed)
+const imgRes = await fetchWithPay("https://spicygate.cc/x402/images/generations", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    model: "seedream-5.5-spicy",
+    prompt: "Neon rain alley at midnight, cinematic 35mm film lighting",
+    size: "2048x2048",
+  }),
+});
+console.log(await imgRes.json());
+
+// 2) Mint a reusable sg-... API key ($2.99 Base USDC -> 2,990 credits for chat, video & /mcp)
+const keyRes = await fetchWithPay("https://spicygate.cc/x402/topup", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ amount_usd: 2.99 }),
+});
+const { api_key, balance_credits } = await keyRes.json();
+```
+
+Full specification & cURL / Python / TypeScript examples: [spicygate.cc/x402](https://spicygate.cc/x402) · OpenAPI 3.1: [spicygate.cc/openapi.json](https://spicygate.cc/openapi.json)
 
 ## Multilingual Docs & Regional Access (EN · JA · KO · ES · RU)
 

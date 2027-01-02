@@ -12,6 +12,7 @@ SpicyGate is a pay-as-you-go gateway for video, image and chat models (`1,000 cr
 - **Preferred (MCP):** `https://spicygate.cc/mcp` with header `Authorization: Bearer $SPICYGATE_API_KEY`. Tools: `list_models` (no key needed), `get_balance`, `chat`, `generate_image`, `generate_video`, `get_task`.
 - **Without MCP (REST):** `https://spicygate.cc/v1` with the same Bearer header (`/v1/chat/completions`, `/v1/images/generations`, `/v1/tasks`, `/v1/models`, `/v1/balance`).
 - **No key yet:** ask the user to create one at https://spicygate.cc/console (18+ accounts) and export `SPICYGATE_API_KEY`. Never print the key.
+- **Keyless x402 (Base USDC, `eip155:8453`):** if the agent has an EVM wallet funded with Base USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), pay per image directly via `POST https://spicygate.cc/x402/images/generations` (`seedream-5.5-spicy` `$0.07`, `qwen-image-3-uncensored` `$0.08`; gasless EIP-3009, no signup) or mint a reusable `sg-...` API key via `POST https://spicygate.cc/x402/topup` (`{"amount_usd": 2.99}`, `$2.99`–`$500`; pass `Authorization: Bearer sg-...` to top up an existing key). Guide: https://spicygate.cc/x402.
 
 ## Workflow
 
@@ -32,6 +33,7 @@ SpicyGate is a pay-as-you-go gateway for video, image and chat models (`1,000 cr
 - Strictly refuse anything involving minors (or characters depicted as under 18) and identifiable real people without written consent; do not attempt to rephrase around a safety refusal.
 - Failed upstream tasks are refunded automatically.
 - On HTTP `402` (`insufficient_credits` or `trial_api_limit`), read `topup_url`, `balance_credits`, `required_credits`, and `short_credits` from the error payload and share `topup_url` with the user.
+- On x402 routes (`/x402/images/generations` and `/x402/topup`), unpaid requests return an x402 v2 `PAYMENT-REQUIRED` header (and v1-compatible JSON body); parameters are checked before settlement, and any upstream generation failure after settlement returns a credited `voucher_api_key` (`sg-...`) so zero funds are lost.
 
 ## REST fallback
 
